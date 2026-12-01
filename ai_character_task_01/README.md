@@ -8,6 +8,7 @@
 | MISSION 1 | 패션몰 모델 | 나이(5) · 국적(7) · 성별(3) · 패션 컨셉(6) | 조수 하루 (무대 예명 '세나') |
 | MISSION 2 | 브랜드 마스코트 | 업종(6) · 캐릭터 유형(4) · 기반 타입(4) · 지역색 스타일(5) | 인턴 시아 |
 | MISSION 3 | 버튜버 캐릭터 시트 | 방송 장르(6) · 캐릭터 기반(5) · 세계관(6) · 성격(5) · 메인 컬러(5) | 인턴 모아 |
+| BONUS (부록·선택) | 캐릭터 테마송 (Suno) | 곡 용도(4) · 장르(8) · 템포(3) · 보컬(4) · 길이(3) | 주판봇 |
 
 박사가 배정관, 주판봇이 계산, 초파리 연구원이 확인을 맡습니다. 캐릭터 그림은 [연구실 식구 표정 라이브러리](https://adminmrobo.github.io/fruitfly-lab-expressions/)의 표정 이미지를 그대로 불러 씁니다.
 
@@ -17,13 +18,14 @@
 |---|---|
 | `index.html` | 퀘스트 배정기 (학번 입력 → 세 미션 조건, 조건 복사·인쇄, 제출 파일 이름 안내) |
 | `guide.html` | **과제 실습 연구실** — 과제 안내와 실습 해설(연구실 스킬 ai-lab-explainer-plain 1.6). 퀘스트 → 프롬프트 6요소 → MISSION 1~3 → 대결 → 점검·제출, 실험 7개 |
-| `slides.html` | **강의 슬라이드 25장** — 과제 안내·실습(젠스파크 지침서 구성 그대로, 딥 틸 표지·클로징 + 연구실 식구). ← → 넘기기, N 발표자 노트, Ctrl+P로 PDF |
+| `slides.html` | **강의 슬라이드 25장 + 부록 3장** — 과제 안내·실습(젠스파크 지침서 구성 그대로, 딥 틸 표지·클로징 + 연구실 식구). ← → 넘기기, N 발표자 노트, Ctrl+P로 PDF |
 | `assets/` | 해설 페이지 스타일·실험 스크립트·캐릭터 얼굴(연구실 식구 표정 라이브러리)·공유 미리보기 |
 | `build/` | `python3 build/build_guide.py` → guide.html·assets/guide.js, `python3 build/build_slides.py` → slides.html |
 | `docs/IMG_guide.md` | 표지 그림 제작 명세서(Genspark용 지시문) |
 | `MODEL_PROMPT_GUIDE.md` | MISSION 1 예시 프롬프트 — 패션 모델 '세나' |
 | `MASCOT_PROMPT_GUIDE.md` | MISSION 2 예시 프롬프트 — 카페 마스코트 '모미' (과제는 플랫 벡터로 화풍 교체) |
 | `VTUBER_PROMPT_GUIDE.md` | MISSION 3 예시 프롬프트 — 버튜버 '노바' |
+| `BONUS_SUNO_GUIDE.md` | **부록 · 보너스(과제 아님)** — 캐릭터 테마송을 Suno로 만들기. 곡 설계표 → Title·Style·Lyrics, 노바·세나·모미 예시 |
 
 ## 사용
 
@@ -33,7 +35,7 @@
 ## 고칠 때 주의
 
 - 계산 방식과 선택지의 **순서·개수**를 바꾸면 이미 퀘스트를 받은 학생의 조건이 달라집니다.
-- MISSION 1·2는 처음 배포한 배정기와 같은 계산이라 결과가 같고, MISSION 3은 그 뒤에 이어서 뽑습니다. 새 조건을 더할 때도 맨 뒤에 덧붙이세요.
+- MISSION 1·2는 처음 배포한 배정기와 같은 계산이라 결과가 같고, MISSION 3과 BONUS는 그 뒤에 차례로 이어서 뽑습니다. 새 조건을 더할 때도 맨 뒤에 덧붙이세요.
 
 ## 제출물
 
@@ -41,5 +43,7 @@
 2. `학번_M2_mascot.png`
 3. `학번_M3_vtuber_sheet.png` (두 장이면 `_a`, `_b`)
 4. `학번_prompts.md` — 미션별 퀘스트 조건 → 최종 프롬프트 → 부분 수정 요청문
+
+보너스(선택): `학번_BONUS_theme.mp3` + `학번_BONUS_song.md`
 
 © 안상선 · ahnboat.xyz

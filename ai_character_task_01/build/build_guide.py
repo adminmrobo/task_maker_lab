@@ -262,6 +262,38 @@ STEPS = [
         ("버튜버 시트에 꼭 넣어야 하는 것이 아닌 것은?", ["눈 3단계와 입 모양 5종", "좌우 대칭 정면 기준 그림", "8k 시네마틱 배경 풍경"], 2, "맞습니다. 배경은 단순하게 둬야 부품을 오려 내기 쉽습니다.", "버튜버 시트는 부품을 오려 내야 하므로 배경은 단순한 흰색·연회색이 좋습니다.")]),
 ]
 
+BONUS = dict(id="bonus", title="부록 · 보너스 — 캐릭터 테마송을 Suno로 만들기", sub="과제가 아닌 보너스입니다. 내가 만든 캐릭터에게 소리를 붙여 봅니다. 배정실의 BONUS 카드(곡 용도·장르·템포·보컬·길이)를 그대로 씁니다.",
+  how="방법: 곡 설계표 → Title·Style·Lyrics", day="일상: 광고 징글",
+  open=[("doctor", "e09", "편의점 앞을 지날 때 몇 초짜리 광고 노래만 들어도 어느 가게인지 떠오르죠? 그림만큼 소리도 브랜드를 기억하게 합니다. 오늘 만든 캐릭터에게 짧은 테마송을 붙여 봅시다.")],
+  why=["'신나는 노래 만들어 줘'처럼 낱말 하나로 요청하면 장르·빠르기·악기가 매번 달라져 캐릭터와 상관없는 곡이 나온다.",
+       "길이를 정하지 않고 가사를 길게 쓰면 30초 징글에 가사가 다 들어가지 않거나 발음이 뭉개진다.",
+       "그림의 JSON처럼 곡 설계표(용도·장르·BPM·악기·보컬·구성)를 먼저 쓰고, Suno의 Title·Style·Lyrics 세 입력란으로 나눠 옮긴다."],
+  easy="광고 징글은 짧은 시간 안에 이름과 분위기를 남겨야 하므로, 빠르기와 길이를 먼저 정하고 가사를 그 안에 맞춘다.",
+  math=dict(ask="BPM이 뭐예요? 30초 곡에 가사를 얼마나 넣을 수 있어요?",
+   words="BPM은 1분에 박자가 몇 번 오는지입니다. 곡 길이(분) × BPM이 전체 박자 수이고, 대부분의 노래는 4박이 한 마디라서 4로 나누면 마디 수가 나옵니다.",
+   school="비례식과 나눗셈 — 1분에 120박이면 0.5분에는 60박",
+   formula="마디 수 = BPM × 길이(분) ÷ 4",
+   pieces=[("BPM", "1분 동안의 박자 수 (Beats Per Minute)"), ("길이(분)", "30초는 0.5분, 1분은 1, 2분은 2"), ("÷ 4", "4박을 한 마디로 묶는다(4/4박자)")],
+   tries=["120 BPM, 30초 → 120 × 0.5 ÷ 4 = 15마디 — 후렴 두 줄과 짧은 시작·끝이면 충분", "104 BPM, 1분 → 104 × 1 ÷ 4 = 26마디 — 절(Verse) 하나와 후렴(Chorus) 하나 정도",
+          "가사 한 줄이 대략 2마디라면, 15마디 곡에는 노래하는 줄이 6~7줄을 넘기 어렵다(시작·끝 연주 제외, 예시값)"],
+   comment="아, 30초 징글에 가사를 열 줄 넣으면 안 되는 이유가 숫자로 보이네요!"),
+  daily="편의점이나 배달 앱의 짧은 광고 노래는 몇 초 만에 이름을 반복하고 끝납니다. 길이가 짧으니 가사도 한두 줄입니다.",
+  field="방송 오프닝 테마, 쇼핑몰 런웨이 BGM, 브랜드 징글은 실제 마케팅 자산입니다. Suno(2026년 12월 기준 v6 계열)는 직접 입력 방식에서 Title·Style·Lyrics를 따로 받고, 가사 안의 [Verse] [Chorus] 같은 태그로 곡 구성을 정합니다. 무료 플랜 곡은 개인·비상업적 용도로만 쓸 수 있습니다.",
+  talk=[("jupanbot", "e19", "테마송이다! 장르를 다섯 개 섞고 가사는 길수록 좋다! 대작으로 가자!"),
+        ("fruitfly", "e09", "30초 곡이면 몇 마디야? 길이부터 정하고 가사를 넣어. 조건을 골라서 이걸 눌러 봐."),
+        ("moa", "e19", "104 BPM에 1분이면 26마디래요. 그래서 노바 오프닝은 절 하나, 후렴 하나로 끝내요!")],
+  panel=dict(key="song", note="배정실의 BONUS 조건을 고르면 Suno 세 입력란(Title·Style·Lyrics)의 뼈대와 마디 수가 나온다. 결과는 붙여 넣을 출발점이다",
+   ctrl=""),
+  solve=["Style에는 장르를 맨 앞에 두고 BPM을 숫자로, 그다음 분위기·악기·보컬을 쉼표로 잇습니다. 실존 가수·곡 이름 대신 장르와 악기로 적습니다.",
+         "Lyrics는 구조 태그로 뼈대를 먼저 세우고, 마디 수에 맞춰 줄 수를 정합니다. 연주곡이면 가사 대신 [Instrumental] 태그만 둡니다.",
+         "<b>해석</b> — 들어 보고 틀린 곳이 있으면 통째로 다시 만들지 말고 BPM 숫자, 분위기 낱말, 가사 한 줄처럼 한 항목씩 고칩니다. 그림의 부분 수정과 같은 원리입니다."],
+  ai=("Suno에 Style을 'lo-fi hip hop, 80 bpm, calm'으로 넣었는데, 결과가 빠른 댄스곡이었고 가사도 처음 보는 영어 문장이었습니다. 그대로 제출해도 될까요?",
+      "안 됩니다. 먼저 직접 입력(Custom/Advanced) 방식에서 Lyrics 입력란에 내 가사를 넣었는지, 간단 입력 방식으로 만들어 AI가 가사를 지어낸 것은 아닌지 확인하세요. 장르가 다르면 Style 맨 앞의 장르와 BPM을 다시 보고 한 항목씩 고쳐 다시 만듭니다. 제출물에는 최종 Title·Style·Lyrics를 그대로 적습니다."),
+  limit="음악 생성 AI도 숫자를 정확히 지키지는 않습니다. BPM과 마디 수는 방향을 정하는 기준입니다. 무료 플랜 곡은 수익 창출에 쓸 수 없고, 실존 가수·곡을 흉내 내거나 다른 노래 가사를 붙여 넣지 않습니다.",
+  more='<a href="BONUS_SUNO_GUIDE.md">부록 가이드 BONUS_SUNO_GUIDE.md</a> — 노바 오프닝·세나 런웨이·모미 징글 예시',
+  quiz=[("120 BPM으로 30초 곡을 만들면 4/4박자로 몇 마디인가?", ["15마디", "30마디", "60마디"], 0, "맞습니다. 120 × 0.5 ÷ 4 = 15마디입니다.", "120 × 0.5 = 60박, 60 ÷ 4 = 15마디입니다."),
+        ("Suno Style 입력란에 쓰지 말아야 할 것은?", ["장르와 BPM", "악기와 분위기", "실존 가수 이름"], 2, "맞습니다. 실존 가수 이름 대신 장르·악기·BPM으로 적습니다.", "Style에는 장르·BPM·분위기·악기·보컬을 적고, 실존 가수·곡 이름은 쓰지 않습니다.")])
+
 DUEL = dict(
  setup=[("doctor", "e07", "오늘의 대결입니다. 결과가 마음에 안 들 때 주판봇은 '프롬프트를 통째로 다시 쓰기', 초파리 연구원은 '고칠 모듈 하나만 같은 대화창에서 부분 수정'을 고릅니다. 다섯 번 고친 뒤 캐릭터의 고정값(얼굴·머리·눈 색·체형 등 10가지)이 몇 %나 남는지 재 봅니다."),
         ("jupanbot", "e16", "새로 쓰면 매번 최신 최고 화질이다! 내가 이긴다!"),
@@ -273,7 +305,8 @@ SUMMARY = [("퀘스트", "학번으로 조건 13개가 정해지고, 조건마�
            ("MISSION 1", "각도는 °, 빛은 K와 Key:Fill 비율로 적는다", "정면 0°, 5500K, 1.5~2배가 무난"),
            ("MISSION 2", "R-T-S-C로 업종부터, 화풍은 플랫 벡터로 바꾼다", "점토·극사실 단어를 지운다"),
            ("MISSION 3", "표정은 부품별 강도로, 눈 3단계·입 5종·파츠 분리", "AI 시트는 설계도, Live2D 파일이 아니다"),
-           ("고치는 법", "통째로 다시 쓰지 말고 같은 대화창에서 모듈 하나씩", "고정값 유지율이 크게 다르다")]
+           ("고치는 법", "통째로 다시 쓰지 말고 같은 대화창에서 모듈 하나씩", "고정값 유지율이 크게 다르다"),
+           ("부록 · 테마송", "곡 설계표를 Title·Style·Lyrics로 옮기고, 마디 수 = BPM × 길이 ÷ 4", "보너스(선택) · 무료 플랜은 비상업적 용도만")]
 
 KG = [
  ("concept/quest", "Concept", "퀘스트(과제 조건)", "Assignment quest", "#s1", "학번에서 계산해 정해지는 세 미션의 조건 13개. 같은 학번은 같은 조건"),
@@ -294,6 +327,9 @@ KG = [
  ("analogy/id-photo-studio", "Analogy", "증명사진관", "ID photo studio", "#s3", "같은 높이·같은 빛이면 언제 찍어도 비슷한 사진"),
  ("analogy/app-icon", "Analogy", "앱 아이콘", "App icon", "#s4", "작아져도 알아보게 단색 면과 굵은 윤곽"),
  ("analogy/audio-mixer", "Analogy", "오디오 믹서", "Audio mixer", "#s5", "소리마다 볼륨을 따로 정하듯 부품마다 강도를 정한다"),
+ ("method/song-sheet", "Method", "곡 설계표", "Song design sheet", "#bonus", "용도·장르·BPM·악기·보컬·구성을 먼저 정하고 Suno의 Title·Style·Lyrics로 옮긴다"),
+ ("concept/bpm-bars", "Concept", "BPM과 마디 수", "BPM and bar count", "#bonus", "마디 수 = BPM × 길이(분) ÷ 4"),
+ ("analogy/jingle", "Analogy", "광고 징글", "Advertising jingle", "#bonus", "몇 초 안에 이름과 분위기를 남기는 짧은 노래"),
  ("open/ai-numbers", "OpenQuestion", "AI는 숫자를 얼마나 지킬까", "How precisely do image models follow numbers?", "#s3", "숫자는 방향을 고정하는 장치일 뿐, 그림 생성 AI가 측정값처럼 지키지는 않는다"),
 ]
 KG_EDGES = [("concept/quest", "motivates", "method/condition-mapping"), ("concept/combinations", "explains", "concept/quest"), ("method/condition-mapping", "motivates", "concept/six-elements"),
@@ -301,7 +337,7 @@ KG_EDGES = [("concept/quest", "motivates", "method/condition-mapping"), ("concep
  ("method/lighting-numbers", "motivates", "method/rtsc"), ("method/rtsc", "motivates", "method/flat-vector-swap"), ("method/flat-vector-swap", "motivates", "method/expression-intensity"),
  ("method/expression-intensity", "partOf", "concept/vtuber-sheet"), ("concept/multi-module-sheet", "motivates", "method/partial-edit"), ("method/partial-edit", "usedIn", "application/submission"),
  ("analogy/order-sheet", "explains", "method/condition-mapping"), ("analogy/flatpack", "explains", "concept/six-elements"), ("analogy/id-photo-studio", "explains", "method/lighting-numbers"),
- ("analogy/app-icon", "explains", "method/flat-vector-swap"), ("analogy/audio-mixer", "explains", "method/expression-intensity"), ("method/lighting-numbers", "explains", "open/ai-numbers")]
+ ("analogy/app-icon", "explains", "method/flat-vector-swap"), ("analogy/audio-mixer", "explains", "method/expression-intensity"), ("method/lighting-numbers", "explains", "open/ai-numbers"), ("method/partial-edit", "motivates", "method/song-sheet"), ("concept/bpm-bars", "explains", "method/song-sheet"), ("analogy/jingle", "explains", "concept/bpm-bars")]
 
 REFS = [
  dict(id="ch05", title="제5장 프롬프트 엔지니어링 활용 — 창업 업종분석(카페·패션몰)", author="안상선", year=2026, note="생성형 AI 활용전략 강의용 교안. 브랜딩 자산 5단계, RTP-ASK-FC 8요소"),
@@ -310,6 +346,8 @@ REFS = [
  dict(id="lab_first", title="구조 먼저 보는 캐릭터 그리기 연구실", author="안상선", year=2026, note="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/"),
  dict(id="lab_06", title="구조 먼저 그리기 연구실 06 · 표정 편", author="안상선", year=2026, note="https://adminmrobo.github.io/drawing_lab_06/"),
  dict(id="lab_01", title="구조 먼저 그리기 연구실 01 · 옷장 편", author="안상선", year=2026, note="https://adminmrobo.github.io/structure_first_drawing_lab_01/"),
+ dict(id="suno_rights", title="Suno Help — Rights & Ownership", author="Suno", year=2026, note="https://help.suno.com/en/categories/550145 — 무료 플랜 곡은 개인·비상업적 용도, 직접 쓴 가사는 내 것"),
+ dict(id="suno_v6", title="Suno v6 — everything you need to know", author="RouteNote", year=2026, note="https://routenote.com/radar/suno-v6-everything-you-need-to-know-about-sunos-new-ai-music-model/ — 2026-09-09 v6 계열 발표"),
  dict(id="nb2", title="Build with Nano Banana 2 (Gemini 3.1 Flash Image)", author="Google", year=2026, note="https://blog.google/innovation-and-ai/technology/developers-tools/build-with-nano-banana-2/ — AI 스튜디오에서 쓰는 이미지 생성 모델"),
 ]
 
@@ -391,10 +429,10 @@ def footer():
 <h3>출처·참고</h3>
 <div class="tbl"><table><thead><tr><th>#</th><th>자료</th><th>어디에 썼나</th></tr></thead><tbody>{refs}</tbody></table></div>
 <h3>예시값·설명용 모형</h3>
-<p>조명 비율·색온도·카메라 각도의 그림, 표정 강도의 범위(7장 7.3.2 예시값)와 얼굴 그림, 화풍 점검기의 단어 목록, 대결의 고정값 유지율(속성 10가지, 통째로 다시 쓰기의 흔들림 확률, 부분 수정 0.05)은 모두 원리를 보이기 위한 예시값과 설명용 모형입니다. 실제 그림 생성 AI의 동작을 잰 값이 아닙니다. 조합 수와 겹칠 확률은 조건이 고르게 뽑힌다고 단순하게 본 계산입니다.</p>
+<p>조명 비율·색온도·카메라 각도의 그림, 표정 강도의 범위(7장 7.3.2 예시값)와 얼굴 그림, 화풍 점검기의 단어 목록, 대결의 고정값 유지율(속성 10가지, 통째로 다시 쓰기의 흔들림 확률, 부분 수정 0.05), 부록의 마디 수와 가사 줄 수(한 줄 약 2마디)는 모두 원리를 보이기 위한 예시값과 설명용 모형입니다. 실제 그림 생성 AI의 동작을 잰 값이 아닙니다. 조합 수와 겹칠 확률은 조건이 고르게 뽑힌다고 단순하게 본 계산입니다.</p>
 <p>등장인물은 모두 성인 연구원입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CHARREPO}">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 (<a href="{AUTHOR_URL}">저자 소개</a> · ahnboat.xyz) · (주)M-Robo 대표 · {DATE} · {VER}</p>
-<p><a href="index.html">퀘스트 배정실</a> · <a href="MODEL_PROMPT_GUIDE.md">패션 모델 가이드</a> · <a href="MASCOT_PROMPT_GUIDE.md">마스코트 가이드</a> · <a href="VTUBER_PROMPT_GUIDE.md">버튜버 가이드</a> · <a href="{REPO}">저장소</a></p>
+<p><a href="index.html">퀘스트 배정실</a> · <a href="MODEL_PROMPT_GUIDE.md">패션 모델 가이드</a> · <a href="MASCOT_PROMPT_GUIDE.md">마스코트 가이드</a> · <a href="VTUBER_PROMPT_GUIDE.md">버튜버 가이드</a> · <a href="BONUS_SUNO_GUIDE.md">부록 테마송 가이드</a> · <a href="{REPO}">저장소</a></p>
 </div></footer>
 <script src="assets/guide.js"></script>
 </body></html>
@@ -404,7 +442,7 @@ def build():
     title = "과제 실습 연구실 — AI 캐릭터 3종 퀘스트 (패션 모델 · 마스코트 · 버튜버)"
     desc = "학번으로 받은 퀘스트 조건을 구글 AI 스튜디오의 JSON 프롬프트로 옮겨 패션몰 모델·브랜드 마스코트·버튜버 캐릭터 시트를 만드는 과제 안내와 실습."
     s = head(title, desc)
-    navl = [("#cast", "등장인물"), ("#map", "큰 그림")] + [(f"#{x['id']}", f"{k+1}단계") for k, x in enumerate(STEPS)] + [("#duel", "대결"), ("#submit", "점검·제출"), ("#sum", "정리"), ("#kg", "색인"), ("index.html", "배정실 →")]
+    navl = [("#cast", "등장인물"), ("#map", "큰 그림")] + [(f"#{x['id']}", f"{k+1}단계") for k, x in enumerate(STEPS)] + [("#duel", "대결"), ("#submit", "점검·제출"), ("#bonus", "부록 🎵"), ("#sum", "정리"), ("#kg", "색인"), ("index.html", "배정실 →")]
     s += '<nav class="top"><div class="row"><a class="logo" href="index.html">과제 실습 연구실 <i>· AI 캐릭터 3종</i></a><div class="links">' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in navl) + "</div></div></nav>\n"
     s += cover()
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">생성형 AI 활용전략 · 과제 안내와 실습</span><h1>AI 캐릭터 3종 퀘스트</h1>
@@ -462,6 +500,7 @@ def build():
 <div class="limit"><b>꼭 지킬 것</b> — 실존 연예인·모델·버튜버·소속사·애니메이션 캐릭터·브랜드 이름을 프롬프트에 넣지 않습니다. 퀘스트 조건으로 나만의 가상 캐릭터를 만듭니다.</div>
 </div></section>
 """
+    s += step("부록", BONUS).replace('<div class="roomno">부록단계</div>', '<div class="roomno">부록 · 보너스(선택)</div>')
     rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in SUMMARY)
     s += f"""<section id="sum"><div class="wrap"><h2>정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>과제에서는</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="limit"><b>비유의 한계</b> — 주문서·가구 설명서·증명사진관·앱 아이콘·오디오 믹서는 원리를 잡는 비유입니다. 그림 생성 AI는 지시를 사람처럼 정확히 따르지 않으므로, 비유보다 결과 그림을 직접 보고 판단하세요.</div></div></section>

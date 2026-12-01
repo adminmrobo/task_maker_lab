@@ -209,9 +209,30 @@ add("마무리", "프롬프트는 설계도다",
  '<p class="closing">"프롬프트는 명령문이 아니라, 설계도이다." <small>— 7장 요약</small></p>'
  f'<div class="castrow small">{f("doctor","e16",64)}{f("haru","e01",64)}{f("sia","e10",64)}{f("moa","e19",64)}{f("jupanbot","e14",64)}{f("fruitfly","e08",64)}</div>'
  '<p class="by">더 보기: ahnboat.xyz → AI 감각·생성 → 캐릭터 디자인 · 배정실: adminmrobo.github.io/task_maker_lab/ai_character_task_01/</p>',
- "오늘 만든 세 캐릭터는 다음 시간 브랜딩 발표 재료로도 쓸 수 있습니다. 대결 결과처럼, 고치는 방법이 캐릭터를 지킵니다. 배정실과 과제 실습 연구실 주소는 화면 아래에 있습니다. 수고하셨습니다.")
+ "오늘 만든 세 캐릭터는 다음 시간 브랜딩 발표 재료로도 쓸 수 있습니다. 대결 결과처럼, 고치는 방법이 캐릭터를 지킵니다. 배정실과 과제 실습 연구실 주소는 화면 아래에 있습니다. 끝으로 과제가 아닌 보너스, 부록을 소개하겠습니다.")
 
 assert len(S) == 25, len(S)
+
+# ---------------- 부록 (보너스 · 과제 아님)
+A = []
+A.append(("부록 · 보너스 (과제 아님)", "캐릭터 테마송 — Suno로 소리 붙이기",
+ '<div class="two"><div><p>그림만큼 <b>소리도 브랜드 자산</b>입니다. 광고 징글, 방송 오프닝 음악처럼 몇 초만 들어도 캐릭터가 떠오르게 만듭니다.</p>'
+ + table(["곡 용도", "어울리는 곡"], [["MISSION 1 패션 모델", "런웨이 BGM (연주곡 위주)"], ["MISSION 2 마스코트", "광고 징글 (짧고 귀에 남게)"], ["MISSION 3 버튜버", "방송 오프닝 · 엔딩 테마"]]) + '</div>'
+ + '<div><h4>배정실 BONUS 카드 — 학번으로 정해지는 조건 5개</h4>' + table(["조건", "선택지"], [["곡 용도", "4가지"], ["장르", "8가지 (시티팝 · 로파이 · 신스웨이브 …)"], ["템포", "느리게 · 보통 · 빠르게 (BPM)"], ["보컬", "여성 · 남성 · 듀엣 · 연주곡"], ["길이", "30초 · 1분 · 2분"]])
+ + f'<div class="mini">{f("jupanbot","e19",64)}<span>MISSION 1~3을 마친 뒤 도전하는 선택 과제입니다. 조건은 앞 미션 결과를 바꾸지 않습니다.</span></div></div></div>',
+ "여기부터는 부록입니다. 과제가 아니라 보너스예요. 오늘 만든 캐릭터에게 소리를 붙여 봅니다. 배정실에서 학번을 넣으면 BONUS 카드가 함께 나오고, 곡 용도와 장르, 템포, 보컬, 길이가 정해집니다. 그림에서 배운 원리를 음악에 그대로 옮겨 보겠습니다."))
+A.append(("부록 · 보너스", "곡 설계표 → Title · Style · Lyrics",
+ '<div class="two"><div>' + table(["설계표 항목", "Suno 입력란"], [["장르 · BPM · 분위기 · 악기 · 보컬", "<b>Style</b> — 장르를 맨 앞에, BPM은 숫자로"], ["곡 구성 + 가사", "<b>Lyrics</b> — [Intro] [Verse] [Chorus] [Outro] 태그"], ["곡 용도 + 캐릭터 이름", "<b>Title</b>"]])
+ + '<div class="quote" style="font-size:19px;margin-top:12px">마디 수 = BPM × 길이(분) ÷ 4<small>120 BPM · 30초 → 120 × 0.5 ÷ 4 = <b>15마디</b> — 후렴 두 줄이면 충분<br>104 BPM · 1분 → <b>26마디</b> — 절 하나 + 후렴 하나</small></div></div>'
+ + code("Title   Moonlight Frequency (Nova's Opening)\n\nStyle   city pop, 104 bpm, warm nostalgic night-time\n        mood, electric piano, slap bass, soft synth\n        pads, soft female vocal, radio show opening\n\nLyrics  [Intro]\n        [Verse]   달빛 주파수 맞춰 둔 밤 …\n        [Chorus]  노바 노바, 문라이트 라디오 …\n        [Outro]") + '</div>'
+ + '<p class="mid small">Suno는 2026년 12월 기준 v6 계열 · 직접 입력 방식에서 Title·Style·Lyrics를 따로 받는다 (화면 이름은 바뀔 수 있음)</p>',
+ "그림의 JSON처럼, 먼저 곡 설계표를 쓰고 Suno의 세 입력란으로 나눠 옮깁니다. Style에는 장르를 맨 앞에 두고 BPM을 숫자로 적어요. 가사 양은 마디 수로 정합니다. 120 BPM으로 30초면 15마디라서 후렴 두 줄이면 충분합니다. 마지막으로 만드는 순서와 제출 방법입니다."))
+A.append(("부록 · 보너스 실습 (선택)", "내 캐릭터 테마송 만들기",
+ '<div class="two"><ol class="steps big"><li>BONUS 조건으로 곡 설계표 채우기</li><li>suno.com → 직접 입력 방식 → Title · Style · Lyrics</li><li>들어 보고 <b>한 항목씩</b> 고치기 (BPM 숫자 · 분위기 낱말 · 가사 한 줄)</li><li>내려받아 제출(선택)</li></ol>'
+ + code("학번_BONUS_theme.mp3\n학번_BONUS_song.md\n  └ BONUS 조건 → 곡 설계표\n    → 최종 Title · Style · Lyrics\n    → 고친 내용 한두 줄") + '</div>'
+ + '<div class="key">가이드: <code>BONUS_SUNO_GUIDE.md</code> — 노바 오프닝 · 세나 런웨이 · 모미 징글 예시 · 과제 실습 연구실 「부록」에서 Style·Lyrics 뼈대 만들기</div>'
+ + warn("실존 가수·곡 이름과 다른 노래 가사를 넣지 말 것 · 무료 플랜 곡은 개인·비상업적 용도만"),
+ "가사는 직접 쓰거나, AI가 쓴 초안을 내 말로 고쳐 쓰세요. 실존 가수 이름 대신 장르와 악기로 적습니다. 무료 플랜으로 만든 곡은 수업과 개인 용도로만 쓸 수 있고 수익을 낼 수 없어요. 이것으로 오늘 강의를 모두 마칩니다. 수고하셨습니다."))
 
 CSS = """
 *{box-sizing:border-box}html,body{margin:0;background:#e9edf1;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2A2E;word-break:keep-all}
@@ -287,6 +308,8 @@ code{font-family:Consolas,"Fira Code",monospace;font-size:.85em;background:#f2f5
 .action{border:2px solid #02C39A;border-radius:14px;padding:16px 20px;background:#effaf6}
 .closing{font-size:26px;font-style:italic;text-align:center;margin:22px 0 8px}
 .castrow.small{justify-content:center}
+.slide.app:before{background:repeating-linear-gradient(90deg,#3d4250 0 18px,#5b6874 18px 36px)}
+.slide.app .kick{color:#3d4250}
 .slide.dark{background:#062E33;color:#fff}
 .slide.dark:before{background:#02C39A}
 .slide.dark .kick{color:#02C39A}.slide.dark h2 .sub,.slide.dark .by,.slide.dark small,.slide.dark .brand,.slide.dark .pno{color:#9FD6CE}
@@ -327,8 +350,10 @@ def build():
     for n, (k, t, b, notes) in enumerate(S, 1):
         dk = ' dark' if n in (1, len(S)) else ''
         out.append(f'<section class="slide{dk}" data-notes="{E(notes)}" aria-label="슬라이드 {n}"><div class="kick">{E(k)}</div><h2>{t}</h2>{b}<div class="brand">과제 실습 연구실 · AI 캐릭터 3종 퀘스트</div><div class="pno">{n} / {len(S)}</div></section>')
+    for n, (k, t, b, notes) in enumerate(A, 1):
+        out.append(f'<section class="slide app" data-notes="{E(notes)}" aria-label="부록 슬라이드 A{n}"><div class="kick">{E(k)}</div><h2>{t}</h2>{b}<div class="brand">과제 실습 연구실 · AI 캐릭터 3종 퀘스트 · 부록</div><div class="pno">부록 A{n} / A{len(A)}</div></section>')
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>강의 슬라이드 · AI 캐릭터 3종 퀘스트 — 과제 안내와 실습 (25장)</title>
+<title>강의 슬라이드 · AI 캐릭터 3종 퀘스트 — 과제 안내와 실습 (25장 + 부록 3장)</title>
 <meta name="description" content="생성형 AI 활용전략 과제 안내·실습 강의 슬라이드 25장 — 패션몰 모델, 브랜드 마스코트, 버튜버 캐릭터 시트">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="강의 슬라이드 · AI 캐릭터 3종 퀘스트"><meta property="og:image" content="{SITE}assets/og/guide.jpg">
@@ -344,4 +369,4 @@ def build():
     open(os.path.join(ROOT, "slides.html"), "w").write(page)
 
 if __name__ == "__main__":
-    build(); print("ok", len(S))
+    build(); print("ok", len(S), "+ app", len(A))

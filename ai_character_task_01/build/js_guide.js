@@ -140,3 +140,28 @@ P.check=function(h){var o=out(h);
     item(names.indexOf(id+'_prompts.md')>=0,'<code>'+escH(id)+'_prompts.md</code>가 목록에 있음','<code>'+escH(id)+'_prompts.md</code>가 목록에 없음');
     o.innerHTML=L.join('')+'<div style="margin-top:6px"><b>'+(bad?'고칠 곳 '+bad+'개 — 초파리 연구원: "하나씩 고치고 다시 눌러 봐."':'모두 통과 — 박사: "제출해도 좋습니다!"')+'</b></div>';}
   ctl(h).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('data-v')==='sample'){md.value=SAMPLE_MD;fn.value=SAMPLE_FN;}check();});});check();};
+
+/* ---- 부록: 테마송 설계 ---- */
+var SUSE=[['MISSION 1 모델의 런웨이 BGM','runway','fashion runway background music'],['MISSION 2 마스코트의 광고 징글','jingle','short catchy brand jingle'],['MISSION 3 버튜버의 방송 오프닝 테마','opening','livestream opening theme'],['MISSION 3 버튜버의 방송 엔딩 테마','ending','livestream ending theme']];
+var SGEN=[['시티팝','city pop','electric piano, slap bass, soft synth pads'],['로파이 힙합','lo-fi hip hop','dusty drums, mellow keys, vinyl crackle'],['신스웨이브','synthwave','retro analog synths, gated drums, arpeggio'],['어쿠스틱 포크','acoustic folk','acoustic guitar, light percussion, harmonica'],['일렉트로닉 댄스','EDM','punchy kick, bright synth lead, build-up and drop'],['스윙 재즈','swing jazz','upright bass, brushed drums, muted trumpet, piano'],['시네마틱 오케스트라','cinematic orchestral','strings, brass, timpani, choir pads'],['K-팝 댄스','K-pop dance','tight drums, synth bass, catchy hook']];
+var STEMPO=[['느리게 · 70~90 BPM',84],['보통 · 100~120 BPM',110],['빠르게 · 128~150 BPM',136]];
+var SVOC=[['여성 보컬','female vocal'],['남성 보컬','male vocal'],['남녀 듀엣','male and female duet vocals'],['보컬 없는 연주곡','no vocals, instrumental']];
+var SLEN=[['30초',0.5],['1분',1],['2분',2]];
+function selOf(name,label,arr){return '<label>'+label+' <select name="'+name+'">'+arr.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>';}).join('')+'</select></label>';}
+P.song=function(h){var c=ctl(h),o=out(h);
+  c.innerHTML='<label>캐릭터 이름 <input type="text" name="cname" value="Nova" maxlength="20" style="width:110px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px"></label>'+selOf('use','곡 용도',SUSE)+selOf('gen','장르',SGEN)+selOf('tem','템포',STEMPO)+selOf('voc','보컬',SVOC)+selOf('len','길이',SLEN)+'<label>BPM <input type="range" name="bpm" min="60" max="160" step="1" value="104"></label>';
+  c.querySelector('[name=use]').value=2;c.querySelector('[name=gen]').value=0;c.querySelector('[name=tem]').value=1;c.querySelector('[name=voc]').value=0;c.querySelector('[name=len]').value=1;
+  var bpm=c.querySelector('[name=bpm]');
+  c.querySelector('[name=tem]').addEventListener('change',function(){bpm.value=STEMPO[+this.value][1];draw();});
+  function draw(){var nm=(c.querySelector('[name=cname]').value.trim()||'My Character'),u=SUSE[+c.querySelector('[name=use]').value],g=SGEN[+c.querySelector('[name=gen]').value],v=SVOC[+c.querySelector('[name=voc]').value],L=SLEN[+c.querySelector('[name=len]').value],b=+bpm.value;
+    var bars=b*L[1]/4,inst=v[1].indexOf('instrumental')>=0,lines=Math.max(0,Math.floor((bars-4)/2));
+    var title=nm+(u[1]==='runway'?' Runway Walk':u[1]==='jingle'?' Jingle':u[1]==='opening'?"'s Opening":"'s Ending");
+    var style=g[1]+', '+b+' bpm, '+u[2]+', '+g[2]+', '+v[1];
+    var parts=L[1]<=0.5?['Intro','Chorus','Outro']:L[1]<=1?['Intro','Verse','Chorus','Outro']:['Intro','Verse','Pre-Chorus','Chorus','Verse','Chorus','Bridge','Chorus','Outro'];
+    var ly=parts.map(function(p){if(inst||p==='Intro'||p==='Outro')return '['+p+']'+(inst?'\n[Instrumental]':'\n(연주)');return '['+p+']\n(가사 '+(p==='Chorus'?'2':'2~4')+'줄 — '+nm+' 이름이나 핵심 낱말을 반복)';}).join('\n\n');
+    var s=svgOf(h,640,90,'곡 길이를 마디로 나눈 막대');var W=600/Math.max(bars,1);
+    for(var k=0;k<Math.round(bars);k++){el('rect',{x:20+k*W,y:24,width:Math.max(1,W-2),height:30,rx:3,fill:k<2||k>=Math.round(bars)-2?'#c3cbd3':C.teal},s);}
+    ktxt(s,20,16,b+' BPM × '+L[0]+' = '+f2(b*L[1],1)+'박 → '+f2(bars,1)+'마디 (회색: 시작·끝 연주)',{size:13,weight:700,fill:C.ink});
+    ktxt(s,20,78,inst?'연주곡 — 가사 대신 [Instrumental] 태그':'노래하는 줄은 대략 '+lines+'줄 안팎 (한 줄 약 2마디, 예시값)',{size:12});
+    o.innerHTML='<b>Title</b><div class="mini-pre">'+escH(title)+'</div><b>Style</b><div class="mini-pre">'+escH(style)+'</div><b>Lyrics 뼈대</b><div class="mini-pre">'+escH(ly)+'</div>'+(L[1]<=0.5&&!inst&&lines<6?'<span class="okx">짧은 곡 — 후렴 한두 줄로 이름을 남기세요.</span>':'')+'<div class="hint">가사는 직접 쓰거나, AI 초안을 내 말로 고쳐 쓰세요. 실존 가수·곡 이름은 넣지 않습니다.</div>';}
+  c.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',draw);i.addEventListener('change',draw);});draw();};

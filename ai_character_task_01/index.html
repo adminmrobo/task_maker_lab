@@ -47,14 +47,14 @@
   .mission .top .tag{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.9}
   .mission .top h3{margin:2px 0 0;font-size:22px}
   .mission .top .host{font-size:14px;opacity:.95}
-  .m1 .top{background:var(--m1)} .m2 .top{background:var(--m2)} .m3 .top{background:var(--m3)}
+  .m1 .top{background:var(--m1)} .m2 .top{background:var(--m2)} .m3 .top{background:var(--m3)} .mb .top{background:#3d4250}
   .mission .body{padding:16px 20px}
   table.cond{width:100%;border-collapse:collapse;font-size:16px}
   table.cond th{width:30%;text-align:left;color:var(--muted);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
   table.cond td{padding:9px 10px;border-bottom:1px solid var(--border);font-weight:700}
   table.cond td small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
   .core{margin:12px 0 0;padding:10px 14px;background:var(--tint2);border-left:4px solid var(--teal);border-radius:8px;font-size:15px}
-  .m2 .core{border-left-color:var(--m2)} .m3 .core{border-left-color:var(--m3)}
+  .m2 .core{border-left-color:var(--m2)} .m3 .core{border-left-color:var(--m3)} .mb .core{border-left-color:#3d4250}
   .say{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
   .say img{width:44px;height:44px;object-fit:contain;flex:none}
   .say p{margin:0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
@@ -143,6 +143,7 @@
         <li>버튜버 캐릭터 시트 이미지 — <code><span class="sid">학번</span>_M3_vtuber_sheet.png</code> (두 장이면 <code>_a</code>, <code>_b</code>)</li>
         <li>1~3을 만든 프롬프트 — <code><span class="sid">학번</span>_prompts.md</code> (미션마다 퀘스트 조건 → 최종 프롬프트 → 부분 수정 요청문)</li>
       </ol>
+      <div class="note" style="margin-top:6px">🎵 <b>보너스(선택)</b> — 테마송 <code><span class="sid">학번</span>_BONUS_theme.mp3</code> + Style·Lyrics·Title을 적은 <code><span class="sid">학번</span>_BONUS_song.md</code></div>
       <div class="note" style="margin-top:8px">사용 도구: <a href="https://aistudio.google.com/prompts/new_chat" target="_blank" rel="noopener">구글 AI 스튜디오</a> · 가이드 파일(.md)은 <a href="https://anythingmd.com/ko/tools/markdown-viewer" target="_blank" rel="noopener">마크다운 뷰어</a>에서 열어 읽기</div>
     </div>
   </section>
@@ -151,7 +152,8 @@
     <a href="guide.html">과제 실습 연구실</a> · 가이드 파일:
     <a href="MODEL_PROMPT_GUIDE.md">패션 모델(세나)</a> ·
     <a href="MASCOT_PROMPT_GUIDE.md">마스코트(모미)</a> ·
-    <a href="VTUBER_PROMPT_GUIDE.md">버튜버(노바)</a><br>
+    <a href="VTUBER_PROMPT_GUIDE.md">버튜버(노바)</a> ·
+    <a href="BONUS_SUNO_GUIDE.md">부록 · 테마송(Suno)</a><br>
     캐릭터: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/" target="_blank" rel="noopener">AHNBOAT LAB 연구실 식구 표정 라이브러리</a> · © 안상선 (ahnboat.xyz)
   </footer>
 </div>
@@ -219,6 +221,12 @@
   const vtuberWorlds = ["사이버펑크 미래 도시", "동양 판타지 궁궐", "마법 학교", "달 궤도 우주 정거장", "심해 왕국", "레트로 80년대 오락실"];
   const vtuberPersonas = ["에너지 넘치는 분위기 메이커", "차분하고 다정한 힐링형", "새침하지만 속은 따뜻한 츤데레형", "똑 부러지는 선생님형", "엉뚱하고 호기심 많은 탐험가형"];
   const vtuberPalettes = ["파스텔 민트 & 라벤더", "네온 핑크 & 사이언", "크림 & 버건디", "블랙 & 골드", "스카이블루 & 화이트"];
+  // BONUS (부록 · 선택) — MISSION 3 다음에 뽑음. 앞 미션 결과는 바뀌지 않음
+  const songUses = ["MISSION 1 모델의 런웨이 BGM (연주곡 위주)", "MISSION 2 마스코트의 광고 징글 (짧고 귀에 남게)", "MISSION 3 버튜버의 방송 오프닝 테마", "MISSION 3 버튜버의 방송 엔딩 테마"];
+  const songGenres = ["시티팝 (City Pop)", "로파이 힙합 (Lo-fi Hip Hop)", "신스웨이브 (Synthwave)", "어쿠스틱 포크 (Acoustic Folk)", "일렉트로닉 댄스 (EDM)", "스윙 재즈 (Swing Jazz)", "시네마틱 오케스트라 (Cinematic Orchestral)", "K-팝 댄스 (K-pop Dance)"];
+  const songTempos = ["느리게 · 70~90 BPM", "보통 · 100~120 BPM", "빠르게 · 128~150 BPM"];
+  const songVocals = ["여성 보컬", "남성 보컬", "남녀 듀엣", "보컬 없는 연주곡"];
+  const songLengths = ["30초", "1분", "2분"];
 
   function assign(studentId) {
     const random = getSeededRandom(studentId);
@@ -228,6 +236,7 @@
     q.age = pick(fashionAges); q.nat = pick(fashionNationalities); q.gen = pick(fashionGenders); q.concept = pick(fashionConcepts);
     q.industry = pick(targetIndustries); q.mType = pick(mascotTypes); q.mBeing = pick(mascotBeings); q.mStyle = pick(regionalStyles);
     q.vGenre = pick(vtuberGenres); q.vBeing = pick(vtuberBeings); q.vWorld = pick(vtuberWorlds); q.vPersona = pick(vtuberPersonas); q.vPalette = pick(vtuberPalettes);
+    q.sUse = pick(songUses); q.sGenre = pick(songGenres); q.sTempo = pick(songTempos); q.sVocal = pick(songVocals); q.sLen = pick(songLengths);
     return q;
   }
 
@@ -294,6 +303,24 @@
             <code>VTUBER_PROMPT_GUIDE.md</code>의 '노바' JSON에서 <code>character</code>와 <code>visual_spec</code>을 위 조건으로 바꾸고, module_3 부품 목록과 module_4 의상, module_5 이모트를 내 캐릭터에 맞춥니다. 한 장에 모듈이 뭉개지면 Module 1~3 한 장 + Module 4~6 한 장으로 나눠 같은 대화창에서 만드세요.
           </details>
         </div>
+      </article>
+
+      <article class="mission mb">
+        <div class="top">
+          <img class="px" src="${IMG("jupanbot", "E19_sparkle_eyes")}" alt="주판봇">
+          <div><div class="tag">BONUS · 부록 · 선택</div><h3>캐릭터 테마송 (Suno)</h3><div class="host">진행: 주판봇 — 과제가 아닌 보너스입니다</div></div>
+        </div>
+        <div class="body">
+          <table class="cond">
+            ${row("곡 용도", q.sUse, "어느 캐릭터의 곡인지 — 제목과 가사 주제가 된다")}
+            ${row("장르", q.sGenre, "Style 입력란 맨 앞에 적기")}
+            ${row("템포", q.sTempo, "Style에 BPM 숫자로 적기")}
+            ${row("보컬", q.sVocal, "연주곡이면 가사 대신 [Instrumental] 태그")}
+            ${row("길이", q.sLen, "짧은 곡은 [Intro] [Chorus] [Outro]만으로 구성")}
+          </table>
+          <div class="core"><b>디자인 핵심</b> — 내가 만든 캐릭터의 성격·컨셉이 들리는 곡. 가사는 직접 쓰거나 다듬고, 실존 가수·곡 이름은 쓰지 않기.</div>
+          <div class="say"><img class="px" src="${IMG("jupanbot", "E16_proud")}" alt=""><p>캐릭터에게 목소리와 소리를 붙이면 브랜드가 완성된다! <code>BONUS_SUNO_GUIDE.md</code>를 보고 Style·Lyrics·Title 세 입력란을 채워 봐.</p></div>
+        </div>
       </article>`;
     document.querySelectorAll(".sid").forEach(s => s.textContent = id);
     $("resultTitle").textContent = `학번 ${id} 님의 퀘스트가 확정됐습니다 🎉`;
@@ -323,6 +350,13 @@
       `- 성격 콘셉트: ${q.vPersona}`,
       `- 메인 컬러: ${q.vPalette}`,
       `- 디자인 핵심: 좌우 대칭 정면 기준 그림, 눈·입 모양 변화, 파츠 분리도를 담은 애니메이션 풍 캐릭터 시트`,
+      ``,
+      `## BONUS (부록·선택) 캐릭터 테마송 — Suno`,
+      `- 곡 용도: ${q.sUse}`,
+      `- 장르: ${q.sGenre}`,
+      `- 템포: ${q.sTempo}`,
+      `- 보컬: ${q.sVocal}`,
+      `- 길이: ${q.sLen}`,
       ``
     ].join("\n");
   }
@@ -343,7 +377,7 @@
     $("botImg").src = IMG("jupanbot", "E09_thinking");
     const q = assign(id);
     current = { id, q };
-    const lines = ["학번을 주판알로 옮기는 중…", "패션 모델 조건 계산…", "마스코트 조건 계산…", "버튜버 조건 계산…", "검산 완료!"];
+    const lines = ["학번을 주판알로 옮기는 중…", "패션 모델 조건 계산…", "마스코트 조건 계산…", "버튜버 조건 계산…", "보너스 테마송 계산…", "검산 완료!"];
     let i = 0;
     const timer = setInterval(() => {
       i++;
