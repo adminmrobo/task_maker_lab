@@ -78,7 +78,7 @@ add("과제 한눈에", "미션 3개, 제출물 4개",
 add("퀘스트 받기", "학번을 넣으면 조건이 정해진다",
  '<div class="two"><div><ol class="steps"><li>퀘스트 배정실을 연다<br><small>웹 <code>…/ai_character_task_01/</code> 또는 과제 zip의 <code>과제쿼스트_받기_학번입력.html</code></small></li><li>학번 입력 → <b>퀘스트 부여받기</b></li><li>결과 화면을 캡처하거나 <b>조건 복사</b></li></ol>'
  '<div class="key">같은 학번은 몇 번을 눌러도 <b>같은 조건</b> — 다시 뽑기는 없습니다.</div></div>'
- f'<div class="stage">{f("doctor","e08",110)}{f("jupanbot","e09",110)}{f("fruitfly","e10",110)}<p>박사가 배정하고, 주판봇이 계산하고, 초파리 연구원이 확인합니다.</p><div class="ph sm">결과 화면 예시 자리 — MISSION 1·2·3 세 상자</div></div></div>'
+ f'<div class="stage">{f("doctor","e08",72)}{f("jupanbot","e09",72)}{f("fruitfly","e10",72)}<p>박사가 배정하고, 주판봇이 계산하고, 초파리 연구원이 확인합니다.</p><img class="shot" src="assets/img/slide06_quest_result.webp" alt="퀘스트 배정실 결과 화면 예시 — 학번 202612345"></div></div>'
  + chip("지금 해 보기: 각자 학번을 넣고 MISSION 1~3 조건을 캡처하세요 (2분)"),
  "배정실에 학번을 넣으면 주판봇이 계산해서 세 미션의 조건이 나옵니다. 조건은 학번에서 계산되기 때문에 친구 것과 다르고, 다시 눌러도 바뀌지 않습니다. 조건 복사 단추를 눌러 프롬프트 파일 맨 위에 붙여 두세요. 2분 드리겠습니다. 다음은 이 조건을 프롬프트 어디에 쓰는지입니다.")
 # 7
@@ -296,6 +296,7 @@ code{font-family:Consolas,"Fira Code",monospace;font-size:.85em;background:#f2f5
 .slide.dark .castrow img{background:#fff;border-color:#0C3F45}
 .slide.dark .action{background:#0C3F45;border-color:#02C39A}
 .slide.dark .closing{color:#9FD6CE}
+.stage img.shot{width:100%;border:1px solid #d5dbe2;border-radius:10px;margin-top:8px}
 .ph.sm{min-height:110px;font-size:15px;margin-top:10px;width:100%}
 
 .nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.9);border:1px solid #d5dbe2;border-radius:20px;padding:4px 10px;font-size:13px;color:#5b6874;z-index:5}
