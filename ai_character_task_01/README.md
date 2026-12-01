@@ -16,6 +16,10 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 퀘스트 배정기 (학번 입력 → 세 미션 조건, 조건 복사·인쇄, 제출 파일 이름 안내) |
+| `guide.html` | **과제 실습 연구실** — 과제 안내와 실습 해설(연구실 스킬 ai-lab-explainer-plain 1.6). 퀘스트 → 프롬프트 6요소 → MISSION 1~3 → 대결 → 점검·제출, 실험 7개 |
+| `assets/` | 해설 페이지 스타일·실험 스크립트·캐릭터 얼굴(연구실 식구 표정 라이브러리)·공유 미리보기 |
+| `build/` | `python3 build/build_guide.py`로 guide.html과 assets/guide.js를 다시 만든다 |
+| `docs/IMG_guide.md` | 표지 그림 제작 명세서(Genspark용 지시문) |
 | `MODEL_PROMPT_GUIDE.md` | MISSION 1 예시 프롬프트 — 패션 모델 '세나' |
 | `MASCOT_PROMPT_GUIDE.md` | MISSION 2 예시 프롬프트 — 카페 마스코트 '모미' (과제는 플랫 벡터로 화풍 교체) |
 | `VTUBER_PROMPT_GUIDE.md` | MISSION 3 예시 프롬프트 — 버튜버 '노바' |
