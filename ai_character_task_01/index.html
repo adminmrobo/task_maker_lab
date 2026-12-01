@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 캐릭터 3종 퀘스트 배정실 · 생성형 AI 활용전략</title>
+<meta name="description" content="학번을 넣으면 패션몰 모델·브랜드 마스코트·버튜버 캐릭터 시트 과제 조건이 정해지는 퀘스트 배정기">
+<style>
+  :root{
+    --ink:#1F2A2E; --muted:#5B6B6E; --teal:#028090; --teal-deep:#045E68; --mint:#02C39A;
+    --tint:#E8F4F3; --tint2:#F4FAF9; --amber:#D98E22; --amber-tint:#FBF1DF; --border:#D9E6E5;
+    --m1:#028090; --m2:#D9822B; --m3:#7B61C9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+  img.px{image-rendering:pixelated;image-rendering:crisp-edges}
+  header{text-align:center;margin-bottom:22px}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--teal)}
+  h1{font-size:32px;margin:6px 0 4px;line-height:1.3}
+  .sub{color:var(--muted);margin:0}
+  /* 배정관 무대 */
+  .stage{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:var(--tint2);border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin:22px 0}
+  .stage img{width:150px;height:150px;object-fit:contain}
+  .bubble{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;position:relative}
+  .bubble b.who{display:block;font-size:13px;color:var(--teal-deep);margin-bottom:2px}
+  .bubble:before{content:"";position:absolute;left:-9px;top:28px;border:9px solid transparent;border-left:0;border-right-color:var(--border)}
+  /* 입력 */
+  .form{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .form input{flex:1 1 260px;font-size:20px;padding:14px 16px;border:2px solid var(--border);border-radius:12px;font-family:inherit;letter-spacing:.04em}
+  .form input:focus{outline:none;border-color:var(--teal)}
+  .btn{font-family:inherit;font-size:17px;font-weight:800;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;background:var(--teal);color:#fff}
+  .btn:hover{background:var(--teal-deep)}
+  .btn.ghost{background:#fff;color:var(--teal-deep);border:2px solid var(--teal)}
+  .note{font-size:14px;color:var(--muted)}
+  /* 계산 연출 */
+  .calc{display:none;align-items:center;gap:16px;justify-content:center;margin:26px 0;padding:16px;border:1px dashed var(--border);border-radius:16px}
+  .calc img{width:110px;height:110px;object-fit:contain}
+  .calc .ticker{font-family:"Fira Code",Consolas,monospace;font-size:18px;color:var(--teal-deep);min-width:230px}
+  /* 결과 */
+  #result{display:none;margin-top:26px}
+  .result-head{display:flex;align-items:center;gap:14px;background:var(--tint);border-radius:16px;padding:14px 18px;margin-bottom:18px}
+  .result-head img{width:86px;height:86px;object-fit:contain}
+  .result-head h2{margin:0;font-size:22px}
+  .mission{border:1px solid var(--border);border-radius:18px;margin:0 0 18px;overflow:hidden;background:#fff}
+  .mission .top{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff}
+  .mission .top img{width:92px;height:92px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:14px;padding:4px}
+  .mission .top .tag{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.9}
+  .mission .top h3{margin:2px 0 0;font-size:22px}
+  .mission .top .host{font-size:14px;opacity:.95}
+  .m1 .top{background:var(--m1)} .m2 .top{background:var(--m2)} .m3 .top{background:var(--m3)}
+  .mission .body{padding:16px 20px}
+  table.cond{width:100%;border-collapse:collapse;font-size:16px}
+  table.cond th{width:30%;text-align:left;color:var(--muted);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  table.cond td{padding:9px 10px;border-bottom:1px solid var(--border);font-weight:700}
+  table.cond td small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+  .core{margin:12px 0 0;padding:10px 14px;background:var(--tint2);border-left:4px solid var(--teal);border-radius:8px;font-size:15px}
+  .m2 .core{border-left-color:var(--m2)} .m3 .core{border-left-color:var(--m3)}
+  .say{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+  .say img{width:44px;height:44px;object-fit:contain;flex:none}
+  .say p{margin:0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
+  details.guide{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:14px}
+  details.guide summary{cursor:pointer;font-weight:700;color:var(--teal-deep)}
+  code{font-family:"Fira Code",Consolas,monospace;background:#F2F5F5;padding:1px 6px;border-radius:5px;font-size:13px}
+  .warn{background:var(--amber-tint);border:1px solid #F1D7A8;border-radius:12px;padding:12px 16px;font-size:15px;margin:18px 0}
+  .warn b{color:#9A5F0F}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+  .submit{border:1px solid var(--border);border-radius:16px;padding:16px 20px;background:var(--tint2)}
+  .submit h3{margin:0 0 8px;font-size:18px}
+  .submit ol{margin:0;padding-left:22px}
+  .submit li{margin:3px 0}
+  footer{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--teal-deep)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}
+  @media (max-width:640px){
+    h1{font-size:25px}
+    .stage{grid-template-columns:90px 1fr}
+    .stage img{width:90px;height:90px}
+    .mission .top img{width:66px;height:66px}
+    table.cond th{width:38%}
+  }
+  @media print{
+    .form,.actions,.stage,.calc,footer{display:none!important}
+    .mission{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">생성형 AI 활용전략 · 과제 배정실</div>
+    <h1>🎯 AI 캐릭터 3종 퀘스트</h1>
+    <p class="sub">학번을 넣으면 <b>패션몰 모델 · 브랜드 마스코트 · 버튜버 캐릭터 시트</b>의 조건이 정해집니다.</p>
+  </header>
+
+  <div class="stage">
+    <img class="px" id="doctorImg" src="" alt="박사">
+    <div class="bubble">
+      <b class="who">박사 · 퀘스트 배정관</b>
+      <span id="doctorSay">어서 오세요. 학번을 넣으면 주판봇이 계산해서 세 가지 미션의 조건을 정해 줍니다. <b>같은 학번은 몇 번을 눌러도 같은 조건</b>이 나오니, 다시 뽑기는 없어요.</span>
+    </div>
+  </div>
+
+  <div class="form">
+    <input type="text" id="studentId" placeholder="학번 입력 (예: 202612345)" maxlength="15" inputmode="numeric" autocomplete="off">
+    <button class="btn" id="goBtn">퀘스트 부여받기 🚀</button>
+  </div>
+  <div class="note">학번은 이 화면 안에서만 계산에 쓰이고 어디에도 저장·전송되지 않습니다.</div>
+
+  <div class="calc" id="calc">
+    <img class="px" id="botImg" src="" alt="주판봇">
+    <div>
+      <div style="font-size:13px;color:var(--muted);font-weight:700">주판봇 · 계산 중</div>
+      <div class="ticker" id="ticker">학번을 주판알로 옮기는 중…</div>
+    </div>
+  </div>
+
+  <section id="result" aria-live="polite">
+    <div class="result-head">
+      <img class="px" id="flyImg" src="" alt="초파리 연구원">
+      <div>
+        <h2 id="resultTitle"></h2>
+        <div class="note" id="flySay"></div>
+      </div>
+    </div>
+
+    <div id="missions"></div>
+
+    <div class="warn">
+      <b>⚠ 꼭 지킬 것</b> — 실존 연예인·모델·버튜버·소속사·애니메이션 캐릭터·브랜드 이름을 프롬프트에 넣지 마세요. 퀘스트 조건으로 <b>나만의 가상 캐릭터</b>를 만듭니다.
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="copyBtn">📋 조건 복사 (프롬프트 파일 맨 위에 붙이기)</button>
+      <button class="btn ghost" id="printBtn">🖨 인쇄 · PDF 저장</button>
+    </div>
+
+    <div class="submit">
+      <h3>📦 제출물</h3>
+      <ol>
+        <li>패션몰 모델 이미지 — <code><span class="sid">학번</span>_M1_fashion_model.png</code></li>
+        <li>브랜드 마스코트 이미지 — <code><span class="sid">학번</span>_M2_mascot.png</code></li>
+        <li>버튜버 캐릭터 시트 이미지 — <code><span class="sid">학번</span>_M3_vtuber_sheet.png</code> (두 장이면 <code>_a</code>, <code>_b</code>)</li>
+        <li>1~3을 만든 프롬프트 — <code><span class="sid">학번</span>_prompts.md</code> (미션마다 퀘스트 조건 → 최종 프롬프트 → 부분 수정 요청문)</li>
+      </ol>
+      <div class="note" style="margin-top:8px">사용 도구: <a href="https://aistudio.google.com/prompts/new_chat" target="_blank" rel="noopener">구글 AI 스튜디오</a> · 가이드 파일(.md)은 <a href="https://anythingmd.com/ko/tools/markdown-viewer" target="_blank" rel="noopener">마크다운 뷰어</a>에서 열어 읽기</div>
+    </div>
+  </section>
+
+  <footer>
+    가이드 파일:
+    <a href="MODEL_PROMPT_GUIDE.md">패션 모델(세나)</a> ·
+    <a href="MASCOT_PROMPT_GUIDE.md">마스코트(모미)</a> ·
+    <a href="VTUBER_PROMPT_GUIDE.md">버튜버(노바)</a><br>
+    캐릭터: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/" target="_blank" rel="noopener">AHNBOAT LAB 연구실 식구 표정 라이브러리</a> · © 안상선 (ahnboat.xyz)
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── 연구실 식구 표정 이미지 (fruitfly-lab-expressions) ──
+  const IMG = (who, expr) => `https://adminmrobo.github.io/fruitfly-lab-expressions/images/${who}/${expr}.png`;
+  const $ = id => document.getElementById(id);
+  $("doctorImg").src = IMG("doctor", "E08_guiding");
+  $("botImg").src = IMG("jupanbot", "E09_thinking");
+  $("flyImg").src = IMG("fruitfly", "E10_confirming");
+
+  // ── 학번 기반 고정 난수 (기존 배정기와 같은 계산 → MISSION 1·2 결과가 예전과 같음) ──
+  function sfc32(a, b, c, d) {
+    return function() {
+      a >>>= 0; b >>>= 0; c >>>= 0; d >>>= 0;
+      var t = (a + b) | 0;
+      a = b ^ (b >>> 9);
+      b = (c + (c << 3)) | 0;
+      c = (c << 21) | (c >>> 11);
+      d = (d + 1) | 0;
+      t = (t + d) | 0;
+      c = (c + t) | 0;
+      return (t >>> 0) / 4294967296;
+    }
+  }
+  function getSeededRandom(seedStr) {
+    let h1 = 1779033703 ^ seedStr.length;
+    let h2 = 3024733165 ^ seedStr.length;
+    for (let i = 0; i < seedStr.length; i++) {
+      let ch = seedStr.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 3432918353);
+      h1 = (h1 << 13) | (h1 >>> 19);
+      h2 = Math.imul(h2 ^ ch, 2246822507);
+      h2 = (h2 << 15) | (h2 >>> 17);
+    }
+    return sfc32(h1, h2, h1 ^ h2, h1 & h2);
+  }
+
+  // ── 선택지 (순서·개수를 바꾸면 이미 받은 학생의 결과가 달라지므로 고치지 말 것) ──
+  const fashionAges = ["10대 후반", "20대 초반", "20대 중후반", "30대 초반", "30대 후반"];
+  const fashionNationalities = ["한국", "일본", "프랑스", "미국", "이탈리아", "영국", "스웨덴"];
+  const fashionGenders = ["여성", "남성", "젠더리스"];
+  const fashionConcepts = [
+    "테크웨어 (Techwear) & 사이버펑크 고글 스타일",
+    "스트리트 웨어 (Streetwear) & 오버사이즈 그런지 스타일",
+    "클래식 올드머니 (Old Money) & 캐시미어 니트 룩",
+    "프렌치 시크 (French Chic) & 린넨 자켓 스타일",
+    "미니멀리즘 (Minimalism) & 뉴트럴 톤 슬랙스 룩",
+    "와이투케이 (Y2K) & 레트로 미래지향 아웃핏"
+  ];
+  const targetIndustries = ["핀테크 (Fintech)", "인공지능 교육 (EdTech)", "친환경 리테일", "친환경 푸드테크", "헬스케어 & 메디컬 AI", "반려동물 케어 플랫폼"];
+  const mascotTypes = [
+    "안정적이고 신뢰감을 주는 모던한 스타일",
+    "귀엽고 친근감 있으며 소통하기 쉬운 스타일",
+    "스마트하고 전문적이며 하이테크 느낌을 주는 스타일",
+    "따뜻하고 감성적이며 힐링을 선사하는 스타일"
+  ];
+  const mascotBeings = ["동물 캐릭터 (Animal)", "무생물 캐릭터 (Object)", "사람 캐릭터 (Human)", "추상적 그래픽 캐릭터 (Abstract)"];
+  const regionalStyles = ["일본 (Kawaii/Anime) 풍", "미국 (Retro Cartoon) 풍", "중국 (국풍/Chinoiserie) 풍", "유럽 (Modern Minimalist Editorial) 풍", "동남아 (Tropical Lively) 풍"];
+  // MISSION 3 (새로 추가 — 기존 난수 다음에 뽑음)
+  const vtuberGenres = ["게임 실황 (Gaming)", "노래·음악 방송 (Singing)", "잡담·소통 방송 (Just Chatting)", "공부·작업 같이하기 (Study With Me)", "그림 그리기 방송 (Art Stream)", "교양·지식 해설 방송 (Edu-tainment)"];
+  const vtuberBeings = ["인간 (Human)", "수인 — 동물 귀·꼬리 (Kemonomimi)", "판타지 종족 — 엘프·용족·천사 (Fantasy Race)", "로봇·안드로이드 (Android)", "정령·요괴 (Spirit / Yokai)"];
+  const vtuberWorlds = ["사이버펑크 미래 도시", "동양 판타지 궁궐", "마법 학교", "달 궤도 우주 정거장", "심해 왕국", "레트로 80년대 오락실"];
+  const vtuberPersonas = ["에너지 넘치는 분위기 메이커", "차분하고 다정한 힐링형", "새침하지만 속은 따뜻한 츤데레형", "똑 부러지는 선생님형", "엉뚱하고 호기심 많은 탐험가형"];
+  const vtuberPalettes = ["파스텔 민트 & 라벤더", "네온 핑크 & 사이언", "크림 & 버건디", "블랙 & 골드", "스카이블루 & 화이트"];
+
+  function assign(studentId) {
+    const random = getSeededRandom(studentId);
+    const pick = arr => arr[Math.floor(random() * arr.length)];
+    // 뽑는 순서가 결과를 정한다 — 순서를 바꾸지 말 것
+    const q = {};
+    q.age = pick(fashionAges); q.nat = pick(fashionNationalities); q.gen = pick(fashionGenders); q.concept = pick(fashionConcepts);
+    q.industry = pick(targetIndustries); q.mType = pick(mascotTypes); q.mBeing = pick(mascotBeings); q.mStyle = pick(regionalStyles);
+    q.vGenre = pick(vtuberGenres); q.vBeing = pick(vtuberBeings); q.vWorld = pick(vtuberWorlds); q.vPersona = pick(vtuberPersonas); q.vPalette = pick(vtuberPalettes);
+    return q;
+  }
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const row = (k, v, hint) => `<tr><th>${k}</th><td>${esc(v)}${hint ? `<small>${hint}</small>` : ""}</td></tr>`;
+
+  function render(id, q) {
+    const genderHint = q.gen === "젠더리스" ? "character에 <code>gender-neutral fashion model</code>처럼 적기" : "character 블록의 성별·프로필에 반영";
+    $("missions").innerHTML = `
+      <article class="mission m1">
+        <div class="top">
+          <img class="px" src="${IMG("haru", "E16_proud")}" alt="조수 하루">
+          <div><div class="tag">MISSION 1</div><h3>패션몰 모델 디자인</h3><div class="host">진행: 조수 하루 (무대 예명 '세나')</div></div>
+        </div>
+        <div class="body">
+          <table class="cond">
+            ${row("타겟 페르소나", `${q.age} ${q.nat} 국적의 ${q.gen}`, genderHint)}
+            ${row("패션 스타일 컨셉", q.concept, "visual_spec과 Module 4 의상 4종을 모두 이 컨셉 안에서 다르게")}
+          </table>
+          <div class="core"><b>디자인 핵심</b> — 실제 모델 에이전시 프로필과 같은 극사실적인 질감과 브랜드 무드 반영.</div>
+          <div class="say"><img class="px" src="${IMG("haru", "E08_guiding")}" alt=""><p>가이드의 '세나' 예시가 바로 제 무대 이름이에요! 이름·나이·국적·머리·얼굴과 의상 4종만 바꾸면 내 모델이 됩니다.</p></div>
+          <details class="guide"><summary>프롬프트 어디를 고치나요?</summary>
+            <code>MODEL_PROMPT_GUIDE.md</code>의 JSON에서 <code>character</code>(name·nationality·age·profile) → <code>visual_spec</code>(hair·face·physique) → <code>module_4_wardrobe_breakdown</code>(의상 4종) 순서로 고칩니다. 실존 모델 이름은 넣지 마세요.
+          </details>
+        </div>
+      </article>
+
+      <article class="mission m2">
+        <div class="top">
+          <img class="px" src="${IMG("sia", "E12_cheering")}" alt="인턴 시아">
+          <div><div class="tag">MISSION 2</div><h3>브랜드 마스코트 디자인</h3><div class="host">진행: 인턴 시아</div></div>
+        </div>
+        <div class="body">
+          <table class="cond">
+            ${row("대상 업종", q.industry, "R-T-S-C의 Role(역할)·Target(타깃)을 정하는 기준")}
+            ${row("캐릭터 유형", q.mType, "성격과 분위기 → visual_spec.expression")}
+            ${row("기반 타입", q.mBeing, "character.type — 무생물·추상이면 눈·입을 어디에 둘지 먼저 정하기")}
+            ${row("지역색 스타일", q.mStyle, "Style(그림체) — 선 굵기·색감에 반영")}
+          </table>
+          <div class="core"><b>디자인 핵심</b> — 로고 및 앱 아이콘으로 즉시 사용 가능한 깔끔한 외곽선과 플랫 벡터 스타일 준수.</div>
+          <div class="say"><img class="px" src="${IMG("sia", "E20_sweat_drop")}" alt=""><p>주의! 가이드 예시 '모미'는 반짝이는 점토 피규어 화풍이라 조건과 달라요. <code>glossy resin clay</code>·<code>ultra-photorealistic</code>는 지우고 <code>clean flat 2D vector, bold clean outline, no gradients</code>로 바꿔 주세요.</p></div>
+          <details class="guide"><summary>프롬프트 어디를 고치나요?</summary>
+            <code>MASCOT_PROMPT_GUIDE.md</code>의 JSON에서 <code>character</code>(name·type·profile), <code>visual_spec</code>, 대표 일러스트 장면(module_3), 계절 소품(module_4)을 내 업종에 맞게 바꾸고, <code>render_quality_and_environment</code>를 플랫 벡터로 교체합니다. 다 만든 뒤 아이콘 크기로 줄여도 알아볼 수 있는지 확인하세요.
+          </details>
+        </div>
+      </article>
+
+      <article class="mission m3">
+        <div class="top">
+          <img class="px" src="${IMG("moa", "E19_sparkle_eyes")}" alt="인턴 모아">
+          <div><div class="tag">MISSION 3 · NEW</div><h3>버튜버(VTuber)용 캐릭터 시트</h3><div class="host">진행: 인턴 모아</div></div>
+        </div>
+        <div class="body">
+          <table class="cond">
+            ${row("방송 장르", q.vGenre, "character.stream_genre · 방송 의상(Module 4)에 반영")}
+            ${row("캐릭터 기반", q.vBeing, "visual_spec — 귀·꼬리·뿔·기계 부품 등")}
+            ${row("세계관 테마", q.vWorld, "character.worldview")}
+            ${row("성격 콘셉트", q.vPersona, "character.personality · 표정 6종과 이모트에 반영")}
+            ${row("메인 컬러", q.vPalette, "visual_spec.color_palette — HEX 코드 4개로 적기")}
+          </table>
+          <div class="core"><b>디자인 핵심</b> — Live2D 작업에 바로 넘길 수 있도록 좌우 대칭 정면 기준 그림, 눈·입 모양 변화, 파츠 분리도를 한 장의 애니메이션 풍 캐릭터 시트에 담기.</div>
+          <div class="say"><img class="px" src="${IMG("moa", "E07_explaining")}" alt=""><p>버튜버 시트는 예쁜 한 장이 아니라 <b>움직임 작업자에게 주는 설계도</b>예요. 정면은 좌우 대칭, 눈 3단계와 입 모양 아·이·우·에·오, 머리카락·귀·꼬리는 따로 떼어 그려 달라고 적어 주세요.</p></div>
+          <details class="guide"><summary>프롬프트 어디를 고치나요?</summary>
+            <code>VTUBER_PROMPT_GUIDE.md</code>의 '노바' JSON에서 <code>character</code>와 <code>visual_spec</code>을 위 조건으로 바꾸고, module_3 부품 목록과 module_4 의상, module_5 이모트를 내 캐릭터에 맞춥니다. 한 장에 모듈이 뭉개지면 Module 1~3 한 장 + Module 4~6 한 장으로 나눠 같은 대화창에서 만드세요.
+          </details>
+        </div>
+      </article>`;
+    document.querySelectorAll(".sid").forEach(s => s.textContent = id);
+    $("resultTitle").textContent = `학번 ${id} 님의 퀘스트가 확정됐습니다 🎉`;
+    $("flySay").innerHTML = `초파리 연구원 확인 완료 — 이 학번은 언제 다시 넣어도 <b>같은 조건</b>입니다.`;
+  }
+
+  function questText(id, q) {
+    return [
+      `# 학번 ${id} · AI 캐릭터 3종 퀘스트`,
+      ``,
+      `## MISSION 1 패션몰 모델`,
+      `- 타겟 페르소나: ${q.age} ${q.nat} 국적의 ${q.gen}`,
+      `- 패션 스타일 컨셉: ${q.concept}`,
+      `- 디자인 핵심: 실제 모델 에이전시 프로필과 같은 극사실적인 질감과 브랜드 무드 반영`,
+      ``,
+      `## MISSION 2 브랜드 마스코트`,
+      `- 대상 업종: ${q.industry}`,
+      `- 캐릭터 유형: ${q.mType}`,
+      `- 기반 타입: ${q.mBeing}`,
+      `- 지역색 스타일: ${q.mStyle}`,
+      `- 디자인 핵심: 로고·앱 아이콘으로 바로 쓰는 깔끔한 외곽선과 플랫 벡터 스타일`,
+      ``,
+      `## MISSION 3 버튜버 캐릭터 시트`,
+      `- 방송 장르: ${q.vGenre}`,
+      `- 캐릭터 기반: ${q.vBeing}`,
+      `- 세계관 테마: ${q.vWorld}`,
+      `- 성격 콘셉트: ${q.vPersona}`,
+      `- 메인 컬러: ${q.vPalette}`,
+      `- 디자인 핵심: 좌우 대칭 정면 기준 그림, 눈·입 모양 변화, 파츠 분리도를 담은 애니메이션 풍 캐릭터 시트`,
+      ``
+    ].join("\n");
+  }
+
+  let current = null;
+  function go() {
+    const id = $("studentId").value.trim();
+    if (!id) {
+      $("doctorImg").src = IMG("doctor", "E20_sweat_drop");
+      $("doctorSay").innerHTML = "앗, 학번이 비어 있어요. <b>학번을 먼저 넣어 주세요.</b>";
+      $("studentId").focus();
+      return;
+    }
+    $("doctorImg").src = IMG("doctor", "E09_thinking");
+    $("doctorSay").innerHTML = "주판봇, 이 학번으로 계산 부탁해요!";
+    $("result").style.display = "none";
+    $("calc").style.display = "flex";
+    $("botImg").src = IMG("jupanbot", "E09_thinking");
+    const q = assign(id);
+    current = { id, q };
+    const lines = ["학번을 주판알로 옮기는 중…", "패션 모델 조건 계산…", "마스코트 조건 계산…", "버튜버 조건 계산…", "검산 완료!"];
+    let i = 0;
+    const timer = setInterval(() => {
+      i++;
+      if (i < lines.length) { $("ticker").textContent = lines[i]; return; }
+      clearInterval(timer);
+      $("botImg").src = IMG("jupanbot", "E16_proud");
+      setTimeout(() => {
+        $("calc").style.display = "none";
+        render(id, q);
+        $("result").style.display = "block";
+        $("doctorImg").src = IMG("doctor", "E01_joy");
+        $("doctorSay").innerHTML = `학번 <b>${esc(id)}</b> 님의 퀘스트가 나왔어요. 하루·시아·모아가 미션 하나씩 맡아 안내합니다. 아래 <b>조건 복사</b>로 프롬프트 파일 맨 위에 붙여 두세요.`;
+        $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 450);
+    }, 330);
+  }
+
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 1800); }
+
+  $("goBtn").addEventListener("click", go);
+  $("studentId").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  $("copyBtn").addEventListener("click", async () => {
+    if (!current) return;
+    const text = questText(current.id, current.q);
+    try { await navigator.clipboard.writeText(text); toast("조건을 복사했어요 📋"); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("조건을 복사했어요 📋"); } catch (_) { toast("복사가 막혔어요. 화면을 캡처해 주세요."); }
+      ta.remove();
+    }
+  });
+  $("printBtn").addEventListener("click", () => window.print());
+
+  // 주소 끝 ?id=학번 으로 바로 열기
+  try { const p = new URLSearchParams(location.search).get("id"); if (p) { $("studentId").value = p; go(); } } catch (_) {}
+</script>
+</body>
+</html>
