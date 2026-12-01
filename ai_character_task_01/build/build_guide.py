@@ -352,6 +352,9 @@ REFS = [
 ]
 
 def cover():
+    if os.path.exists(os.path.join(ROOT, "assets", "img", "cover_task01.webp")):
+        cap = "과제 실습 연구실 표지 — 흰 연구실에서 박사가 세 미션 보드를 가리키고, 조수 하루·인턴 시아·인턴 모아가 엄지를 들며, 주판봇은 주판을, 초파리 연구원은 점검표를 든 픽셀아트"
+        return f'<div class="cover"><div class="frame" data-img="cover_task01"><img class="art" src="assets/img/cover_task01.webp" alt="{E(cap)}" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>\n'
     cells = []
     for x in range(0, 1600, 40):
         for y in range(0, 900, 40):
