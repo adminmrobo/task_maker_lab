@@ -315,7 +315,7 @@
             ${row("곡 용도", q.sUse, "어느 캐릭터의 곡인지 — 제목과 가사 주제가 된다")}
             ${row("장르", q.sGenre, "Style 입력란 맨 앞에 적기")}
             ${row("템포", q.sTempo, "Style에 BPM 숫자로 적기")}
-            ${row("보컬", q.sVocal, "연주곡이면 가사 대신 [Instrumental] 태그")}
+            ${row("보컬", q.sVocal, (q.sUse.indexOf("런웨이") >= 0 && q.sVocal.indexOf("연주곡") < 0) ? "런웨이 BGM은 연주 위주 — 보컬은 짧은 후렴 한 줄이나 허밍처럼 가볍게 넣기" : "연주곡이면 가사 대신 [Instrumental] 태그")}
             ${row("길이", q.sLen, "짧은 곡은 [Intro] [Chorus] [Outro]만으로 구성")}
           </table>
           <div class="core"><b>디자인 핵심</b> — 내가 만든 캐릭터의 성격·컨셉이 들리는 곡. 가사는 직접 쓰거나 다듬고, 실존 가수·곡 이름은 쓰지 않기.</div>
